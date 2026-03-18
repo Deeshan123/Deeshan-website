@@ -1,239 +1,150 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Infinite Scroll Mega Website</title>
-
+<title>Deeshan Pro AI Full</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial;
-scroll-behavior:smooth;
-}
-
-body{
-background:#020617;
-color:white;
-overflow-x:hidden;
-}
-
-/* NAVBAR */
-
-nav{
-position:sticky;
-top:0;
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:20px 80px;
-background:rgba(0,0,0,0.8);
-backdrop-filter:blur(10px);
-z-index:1000;
-}
-
-nav ul{
-display:flex;
-gap:30px;
-list-style:none;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-}
-
-/* HERO */
-
-.hero{
-height:100vh;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
-background:linear-gradient(270deg,#020617,#0f172a,#020617);
-}
-
-.hero h1{
-font-size:70px;
-margin-bottom:20px;
-}
-
-.hero p{
-max-width:600px;
-color:#cbd5e1;
-}
-
-/* SECTIONS */
-
-.section{
-padding:120px 10%;
-border-bottom:1px solid rgba(255,255,255,0.05);
-}
-
-.section h2{
-margin-bottom:20px;
-font-size:35px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:30px;
-}
-
-.card{
-background:#0f172a;
-padding:30px;
-border-radius:15px;
-transition:0.4s;
-}
-
-.card:hover{
-transform:translateY(-10px);
-}
-
-/* GALLERY */
-
-.gallery{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
-
-.gallery img{
-width:100%;
-border-radius:10px;
-}
-
-/* QR SECTION */
-
-#qrSection{
-text-align:center;
-padding:150px 10%;
-}
-
-#qr canvas{
-margin-top:20px;
-background:white;
-padding:10px;
-}
-
-/* FOOTER */
-
-footer{
-text-align:center;
-padding:40px;
-background:black;
-}
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#0b0c0f;color:white;overflow-x:hidden;}
+nav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);z-index:1000;}
+nav h2{background:linear-gradient(90deg,#00f0ff,#ff0000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+nav ul{display:flex;gap:30px;list-style:none;}
+nav a{color:white;text-decoration:none;font-weight:600;transition:0.3s;}
+nav a:hover{color:#00f0ff;}
+.hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(270deg,#0b0c0f,#1a1a1f);position:relative;overflow:hidden;}
+.hero h1{font-size:70px;margin-bottom:20px;background:linear-gradient(90deg,#00f0ff,#ff0000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 2s infinite alternate;}
+.hero p{max-width:700px;color:#cbd5e1;font-size:22px;}
+@keyframes glow{0%{text-shadow:0 0 10px #00f0ff,0 0 20px #ff0000;}100%{text-shadow:0 0 20px #00f0ff,0 0 40px #ff0000;}}
+.section{padding:120px 10%;border-bottom:1px solid rgba(255,255,255,0.05);opacity:0;transform:translateY(50px);transition:all 1s ease;}
+.section.show{opacity:1;transform:translateY(0);}
+.section h2{margin-bottom:20px;font-size:40px;background:linear-gradient(90deg,#00f0ff,#ff0000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.section p{margin-bottom:25px;line-height:1.6;font-size:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.card{background:#1a1a1f;padding:30px;border-radius:15px;transition:0.5s;cursor:pointer;box-shadow:0 0 20px rgba(0,255,255,0.2);}
+.card:hover{transform:translateY(-10px) scale(1.05);box-shadow:0 0 35px cyan;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.gallery img{width:100%;border-radius:10px;transition:0.4s;cursor:pointer;}
+.gallery img:hover{transform:scale(1.05);box-shadow:0 0 25px cyan;}
+#qrSection{text-align:center;padding:120px 10%;position:relative;}
+#qr canvas{margin-top:20px;background:white;padding:10px;border-radius:15px;box-shadow:0 0 30px cyan;}
+footer{text-align:center;padding:40px;background:black;position:relative;z-index:10;}
+.character{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;pointer-events:none;z-index:9999;filter:drop-shadow(0 0 35px cyan);animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translate(-50%,-50%) translateY(0);}50%{transform:translate(-50%,-50%) translateY(-20px);}}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+input, textarea{width:100%;padding:12px;margin:10px 0;border-radius:12px;border:none;}
+button{padding:12px 28px;border-radius:12px;border:none;background:cyan;color:black;font-weight:600;cursor:pointer;transition:0.3s;}
+button:hover{background:#00bcd4;}
+.contact-form{background:rgba(0,0,0,0.7);padding:35px;border-radius:18px;box-shadow:0 0 35px cyan;}
+#chatBox{background:rgba(0,0,0,0.85);padding:20px;border-radius:15px;box-shadow:0 0 25px cyan;height:400px;overflow-y:auto;margin-top:20px;}
+#chatInput{width:80%;padding:12px;border-radius:10px;border:none;margin-right:10px;}
+#sendBtn{padding:12px 20px;border-radius:10px;border:none;background:cyan;color:black;font-weight:600;cursor:pointer;}
 </style>
-
 </head>
-
 <body>
-
+<canvas id="particles"></canvas>
 <nav>
-
-<h2>UniverseX</h2>
-
+<h2>Deeshan Pro AI</h2>
 <ul>
-<li><a href="#">Home</a></li>
-<li><a href="#">Sections</a></li>
-<li><a href="#">Gallery</a></li>
-<li><a href="#">Contact</a></li>
+<li><a href="#hero">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
 </ul>
-
 </nav>
-
-<section class="hero">
-
-<h1>Infinite Scroll Website</h1>
-
-<p>Scroll down... this page keeps going for a long time.</p>
-
+<section class="hero" id="hero">
+<h1>Ultimate AI Interactive Website</h1>
+<p>Type a message below and see instant AI responses appear immediately!</p>
 </section>
-
 <div id="content"></div>
-
-<section id="qrSection">
-
-<h1>Website QR Code</h1>
-
-<p>Scan this QR to open this website.</p>
-
-<div id="qr"></div>
-
+<section id="chatSection" class="section">
+<h2>Interactive AI Chat</h2>
+<div id="chatBox"></div>
+<input type="text" id="chatInput" placeholder="Say Hi, Hello, or anything..."><button id="sendBtn">Send</button>
 </section>
-
+<section id="contact" class="section">
+<h2>Contact Us</h2>
+<div class="contact-form">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<input type="password" placeholder="Password (safe/fake)">
+<textarea placeholder="Your Message"></textarea>
+<button onclick="alert('Message Sent!')">Send</button>
+</div>
+</section>
+<section id="qrSection">
+<h1>Website QR Code</h1>
+<p>Scan this QR to open the website instantly.</p>
+<div id="qr"></div>
+</section>
 <footer>
-
-<p>© 2026 UniverseX</p>
-
+<p>© 2026 Deeshan Pro AI</p>
 </footer>
-
+<div class="character" id="character">
+<img src="https://media.tenor.com/7YQVZx7G0bAAAAAC/gojo-satoru-jujutsu-kaisen.gif" alt="anime character">
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <script>
-
-/* CREATE MANY SECTIONS */
-
+/* SECTIONS DEMO */
 const container=document.getElementById("content")
-
-for(let i=1;i<=120;i++){
-
+const sectionsData=[
+  {id:'about',title:'About Us',desc:'Professional web design and interactive cinematic experiences.'},
+  {id:'services',title:'Services',desc:'Creative solutions, web design, interactive visuals, and more.'},
+  {id:'gallery',title:'Gallery',desc:'High-quality images to showcase the style and aesthetics of the website.'}
+];
+const demoImages=['https://picsum.photos/400/300?random=1','https://picsum.photos/400/300?random=2','https://picsum.photos/400/300?random=3','https://picsum.photos/400/300?random=4','https://picsum.photos/400/300?random=5'];
+sectionsData.forEach((data,i)=>{
 let section=document.createElement("section")
-
 section.className="section"
-
-section.innerHTML=`
-
-<h2>Section ${i}</h2>
-
-<p>This is part of a very long scrolling website. Keep scrolling to explore more content.</p>
-
-<div class="grid">
-
-<div class="card">Creative Design</div>
-<div class="card">Modern Development</div>
-<div class="card">Powerful Performance</div>
-<div class="card">Future Technology</div>
-
-</div>
-
-<br><br>
-
-<div class="gallery">
-
-<img src="https://picsum.photos/400/300?random=${i}">
-<img src="https://picsum.photos/400/300?random=${i+1}">
-<img src="https://picsum.photos/400/300?random=${i+2}">
-
-</div>
-
-`
-
+section.id=data.id
+let imgs='';
+for(let j=0;j<3;j++){imgs+=`<img src='${demoImages[(i*3+j)%demoImages.length]}'>`}
+section.innerHTML=`<h2>${data.title}</h2><p>${data.desc}</p><div class="grid"><div class="card">Creative Design</div><div class="card">Modern Development</div><div class="card">Interactive UI</div><div class="card">Smooth Animations</div></div><br><br><div class="gallery">${imgs}</div>`
 container.appendChild(section)
-
+});
+/* QR CODE */
+new QRCode(document.getElementById("qr"),{text:window.location.href,width:200,height:200})
+/* SCROLL ANIMATIONS */
+const sections=document.querySelectorAll('.section');
+window.addEventListener('scroll',()=>{sections.forEach(sec=>{const top=sec.getBoundingClientRect().top;if(top<window.innerHeight-100){sec.classList.add('show');}});});
+/* CHARACTER FOLLOW CURSOR */
+const character=document.getElementById('character');
+document.addEventListener('mousemove',(e)=>{character.style.left=e.clientX+'px';character.style.top=e.clientY+'px';});
+/* PARTICLE BACKGROUND */
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<200;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});}
+function drawParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='cyan';particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});}
+function animateParticles(){drawParticles();requestAnimationFrame(animateParticles);}
+animateParticles();
+/* PROFESSIONAL REAL-TIME AI CHAT */
+const chatBox=document.getElementById('chatBox');
+const chatInput=document.getElementById('chatInput');
+const sendBtn=document.getElementById('sendBtn');
+const aiKnowledge=[
+  {keywords:['hi','hello'],reply:'Hello! How are you today? 😊'},
+  {keywords:['how are you'],reply:'I am an AI assistant, ready to help you!'},
+  {keywords:['name'],reply:'I am Deeshan AI, your interactive assistant.'},
+  {keywords:['help','project'],reply:'Sure! I can guide you and answer your questions instantly.'}
+];
+sendBtn.addEventListener('click',sendMessage);
+chatInput.addEventListener('keypress',e=>{if(e.key==='Enter') sendMessage();});
+function sendMessage(){
+let question=chatInput.value.trim();
+if(question==='') return;
+chatBox.innerHTML+=`<p><strong>You:</strong> ${question}</p>`;
+chatInput.value='';
+let answer='';
+let qLower=question.toLowerCase();
+aiKnowledge.forEach(item=>{if(item.keywords.some(k=>qLower.includes(k))){answer=item.reply;}});
+if(!answer) answer='I see! You said: "'+question+'". I am here to respond instantly.';
+setTimeout(()=>{chatBox.innerHTML+=`<p><strong>AI:</strong> ${answer}</p>`; chatBox.scrollTop=chatBox.scrollHeight;},100);
 }
-
-/* GENERATE QR CODE */
-
-new QRCode(document.getElementById("qr"),{
-
-text:window.location.href,
-width:200,
-height:200
-
-})
-
 </script>
-
 </body>
 </html>
-```
